@@ -1,4 +1,3 @@
-
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -21,6 +20,11 @@ class CartPage:
     QUANTITY_INPUT = (By.NAME, "updates[]")
     LINE_TOTAL = (By.CSS_SELECTOR, "div.total span")
     REMOVE_LINK = (By.CSS_SELECTOR, "div.remove a")
+
+    CONTINUE_SHOPPING_LINK = (
+        By.CSS_SELECTOR,
+        "div.continue-shopping a[href='/collections/all']"
+    )
 
     EMPTY_CART_MESSAGE = (
         By.XPATH,
@@ -142,6 +146,14 @@ class CartPage:
         raise AssertionError(
             f"Product not found in cart: {product_name}"
         )
+
+    def click_continue_shopping(self):
+        continue_link = self.wait.until(
+            EC.element_to_be_clickable(
+                self.CONTINUE_SHOPPING_LINK
+            )
+        )
+        continue_link.click()
 
     def is_cart_empty(self):
         message = self.wait.until(
