@@ -1,3 +1,5 @@
+import time
+
 from pages.search_page import SearchPage
 
 
@@ -94,16 +96,20 @@ def test_search_with_leading_and_trailing_spaces(driver):
     assert actual_results == expected_results
 
 
+
 def test_search_with_special_characters(driver):
     search_page = SearchPage(driver)
     search_page.search_product("@#$%^&*")
 
-    actual_results = search_page.get_result_product_names()
+    actual_results = search_page.get_result_product_names(
+        expected_count=7
+    )
 
     print("TC_029 Search Results:", actual_results)
     print("TC_029 Total Results:", len(actual_results))
 
     assert len(actual_results) == 7
+
 
 
 def test_search_with_very_long_text(driver):

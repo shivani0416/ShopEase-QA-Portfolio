@@ -1,3 +1,4 @@
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -59,7 +60,7 @@ class SearchPage:
         self.enter_search_term(search_term)
         self.click_search()
 
-    def get_result_product_names(self):
+    def get_result_product_names(self, expected_count=None):
 
         def wait_for_search_results(driver):
             try:
@@ -74,7 +75,13 @@ class SearchPage:
                     and product.text.strip()
                 ]
 
-                if product_names:
+                if expected_count is not None:
+                    if len(product_names) >= expected_count:
+                        return {
+                            "status": "products",
+                            "names": product_names
+                        }
+                elif product_names:
                     return {
                         "status": "products",
                         "names": product_names
